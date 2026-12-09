@@ -8,4 +8,4 @@ sce_linux::config:
     - 'Ensure telnet client is not installed'
   control_configs:
     "Ensure password expiration is configured":
-      pass_max_days: 500
+      pass_max_days: 365
