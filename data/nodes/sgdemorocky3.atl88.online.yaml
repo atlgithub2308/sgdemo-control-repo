@@ -6,6 +6,6 @@ sce_linux::config:
     - 'ensure_aide_is_installed'
     - 'Ensure password expiration is configured'
     - 'Ensure telnet client is not installed'
-#  control_configs:
-#    "Ensure password expiration is configured":
-#      pass_max_days: 365
+  control_configs:
+    "Ensure password expiration is configured":
+      pass_max_days: 600

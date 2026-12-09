@@ -1,0 +1,27 @@
+{
+  "description": "Create, update or remove any Windows registry key/value. The user supplies the key path, value name, data and type at run time.",
+  "input_method": "powershell",
+  "supports_noop": true,
+  "parameters": {
+    "key": {
+      "description": "Full registry key path, e.g. 'HKLM\\SOFTWARE\\MyCompany\\MyApp'. Accepts HKLM, HKCU, HKCR, HKU, HKCC or the long HKEY_* forms, with or without a trailing ':'. Note: HKCU resolves to the account running the agent (normally SYSTEM).",
+      "type": "String[1]"
+    },
+    "value_name": {
+      "description": "Name of the value under the key. Use '(default)' for the key's default value. Leave empty with ensure=absent to delete the whole key.",
+      "type": "Optional[String]"
+    },
+    "value": {
+      "description": "Data to write. DWord/QWord accept decimal or 0x-prefixed hex. MultiString entries are separated by ';'. Binary is hex bytes, e.g. '01,ff,0a' or '01ff0a'. Required when ensure=present.",
+      "type": "Optional[String]"
+    },
+    "type": {
+      "description": "Registry value type. Defaults to String.",
+      "type": "Optional[Enum['String','ExpandString','DWord','QWord','MultiString','Binary']]"
+    },
+    "ensure": {
+      "description": "'present' creates/updates the value (creating the key if needed). 'absent' removes the value, or the key if value_name is empty. Defaults to present.",
+      "type": "Optional[Enum['present','absent']]"
+    }
+  }
+}
